@@ -98,8 +98,8 @@ npx prisma generate
 
 ```bash
 # Auto-runs:
-# - prisma db push --skip-generate (public)
-# - prisma db push --schema prisma/dw/schema.prisma --skip-generate (dw)
+# - prisma db push (public)
+# - prisma db push --config prisma.dw.config.ts (dw)
 npm run db:seed:e2e
 ```
 

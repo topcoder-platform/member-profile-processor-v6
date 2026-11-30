@@ -2,9 +2,13 @@
  * Database Seed Script for Member Profile Processor (new schema)
  */
 
+require('dotenv/config');
 const { PrismaClient } = require('@prisma/client');
 
-const prisma = new PrismaClient();
+const { createPostgresAdapter } = require('../prisma/adapter');
+const prisma = new PrismaClient({
+  adapter: createPostgresAdapter(process.env.DATABASE_URL, 'public'),
+});
 
 // Static test data
 const STATIC_DATA = {

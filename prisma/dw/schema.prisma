@@ -1,12 +1,10 @@
 generator dwClient {
   provider        = "prisma-client-js"
-  previewFeatures = ["multiSchema"]
   output          = "../../node_modules/.prisma/client-dw"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL_DW")
   schemas  = ["dw"]
 }
 

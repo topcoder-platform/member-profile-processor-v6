@@ -12,15 +12,15 @@
     "lint": "eslint src/**/*.ts",
     "lint:fix": "eslint src/**/*.ts --fix",
     "prisma:generate": "prisma generate",
-    "prisma:generate:dw": "prisma generate --schema prisma/dw/schema.prisma",
+    "prisma:generate:dw": "prisma generate --config prisma.dw.config.ts",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:migrate:dw": "prisma migrate dev --schema prisma/dw/schema.prisma",
-    "prisma:deploy:dw": "prisma migrate deploy --schema prisma/dw/schema.prisma",
-    "prisma:reset:dw": "prisma migrate reset --schema prisma/dw/schema.prisma --force",
+    "prisma:migrate:dw": "prisma migrate dev --config prisma.dw.config.ts",
+    "prisma:deploy:dw": "prisma migrate deploy --config prisma.dw.config.ts",
+    "prisma:reset:dw": "prisma migrate reset --config prisma.dw.config.ts --force",
     "prisma:studio": "prisma studio",
-    "postinstall": "prisma generate",
+    "postinstall": "npm run prisma:generate && npm run prisma:generate:dw",
     "db:seed": "node scripts/seed-database.js",
-    "db:prepare:e2e": "prisma db push --skip-generate && prisma db push --schema prisma/dw/schema.prisma --skip-generate",
+    "db:prepare:e2e": "prisma db push && prisma db push --config prisma.dw.config.ts",
     "db:seed:e2e": "npm run db:prepare:e2e && node scripts/seed-e2e-marathon.js",
     "db:setup": "npm run prisma:migrate && npm run db:seed",
     "db:check": "node scripts/check-db-data.js",
@@ -29,7 +29,8 @@
     "mock:api": "node scripts/mock-v5-api-server.js"
   },
   "dependencies": {
-    "@prisma/client": "^5.7.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "axios": "^1.10.0",
     "bluebird": "^3.7.2",
     "config": "^3.3.9",
@@ -51,12 +52,12 @@
     "@typescript-eslint/parser": "^6.13.2",
     "eslint": "^8.55.0",
     "jest": "^29.7.0",
-    "prisma": "^5.7.1",
+    "prisma": "7.10.1",
     "ts-jest": "^29.1.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
   }
 }
