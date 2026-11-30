@@ -4,29 +4,31 @@
  */
 
 import { Prisma, PrismaClient } from '@prisma/client';
+import { PrismaClient as WarehouseClient } from '.prisma/client-dw';
 import { RatingData } from '../libs/model/RatingData';
 import logger from './logger';
 
+const { createPostgresAdapter } = require('../../prisma/adapter');
+
 class DatabaseService {
   private prisma: PrismaClient;
-  private dwPrisma: PrismaClient;
+  private dwPrisma: WarehouseClient;
 
   constructor() {
     const logLevels: ('query' | 'info' | 'warn' | 'error')[] = ['query', 'info', 'warn', 'error'];
 
     this.prisma = new PrismaClient({
+      adapter: createPostgresAdapter(process.env.DATABASE_URL, 'public'),
       log: logLevels,
     });
 
-    this.dwPrisma = new PrismaClient({
+    this.dwPrisma = new WarehouseClient({
       // Keep a dedicated DW client so OLTP and DW access are explicitly separated.
       log: logLevels,
-      datasources: {
-        db: {
-          // Fallback keeps local dev simple when DATABASE_URL_DW is not separately set.
-          url: process.env.DATABASE_URL_DW || process.env.DATABASE_URL
-        }
-      }
+      adapter: createPostgresAdapter(
+        process.env.DATABASE_URL_DW || process.env.DATABASE_URL,
+        'dw',
+      ),
     });
   }
 
@@ -47,7 +49,7 @@ class DatabaseService {
   /**
    * Get explicit DW Prisma client instance.
    */
-  getDwClient(): PrismaClient {
+  getDwClient(): WarehouseClient {
     return this.dwPrisma;
   }
 

@@ -1,3 +1,4 @@
+import type { PrismaClient as WarehouseClient } from '.prisma/client-dw';
 import { PrismaClient } from '@prisma/client';
 import database from '../common/database';
 import logger from '../common/logger';
@@ -183,7 +184,7 @@ class Top10Streak extends AlgoStreak {
 
 class MarathonLoadRatingsToDWService {
   private readonly publicPrisma: PrismaClient;
-  private readonly dwPrisma: PrismaClient;
+  private readonly dwPrisma: WarehouseClient;
 
   private readonly PUBLIC_SCHEMA = 'public';
   private readonly DW_SCHEMA = 'dw';
